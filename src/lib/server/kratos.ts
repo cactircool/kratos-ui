@@ -1,10 +1,11 @@
 import { Configuration, FrontendApi } from "@ory/kratos-client";
 import { redirect, error } from "@sveltejs/kit";
 import type { AxiosResponse, RawAxiosRequestConfig } from "axios";
+import { KRATOS_BROWSER_URL } from "$env/static/private";
 
 export const kratos = new FrontendApi(
 	new Configuration({
-		basePath: process.env.KRATOS_BROWSER_URL,
+		basePath: KRATOS_BROWSER_URL,
 		baseOptions: {
 			withCredentials: true,
 		},
@@ -30,7 +31,7 @@ export async function getBrowserFlow<T>(
 
 	if (!flow) {
 		const init = new URL(
-			`${process.env.KRATOS_BROWSER_URL}/self-service/${flowName}/browser`,
+			`${KRATOS_BROWSER_URL}/self-service/${flowName}/browser`,
 		);
 		const returnTo = url.searchParams.get("return_to");
 		if (returnTo) init.searchParams.set("return_to", returnTo);
